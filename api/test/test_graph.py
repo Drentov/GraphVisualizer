@@ -4,6 +4,7 @@ Unit tests for the Graph implementation.
 Tests interact through the BaseGraph interface.
 """
 
+from datetime import date 
 import unittest
 
 from api.models.graph import Graph
@@ -799,6 +800,69 @@ class TestGraph(unittest.TestCase):
             self.graph.to_dict(),
             expected_output
         )
+
+    # ---------------------------------------------------------
+    # SEARCH/FILTER TESTS
+    # ---------------------------------------------------------
+
+    def test_search_nodes_matches_attribute_names_and_values(self):
+        graph = Graph("search-test")
+        graph.add_node(Node("A", first_name="Alice", age=30))
+        graph.add_node(Node("B", surname="Smith", age=40))
+
+        by_name = graph.search_nodes("first")
+        by_value = graph.search_nodes("alice")
+
+        self.assertEqual(set(by_name.nodes), {"A"})
+        self.assertEqual(set(by_value.nodes), {"A"})
+        self.assertEqual(graph.get_number_of_nodes(), 2)  
+
+    def test_filter_nodes_supports_operators_and_typed_values(self):
+        graph = Graph("filter-test")
+        graph.add_node(Node("A", age=20, score=1.5, born=date(1999, 1, 1)))
+        graph.add_node(Node("B", age=30, score=2.5, born=date(2001, 1, 1)))
+        graph.add_node(Node("C", age=40, score=3.5, born=date(2005, 1, 1)))
+
+        cases = [
+            ("age==30", {"B"}),
+            ("age>30", {"C"}),
+            ("age>=30", {"B", "C"}),
+            ("age<30", {"A"}),
+            ("age<=30", {"A", "B"}),
+            ("age!=30", {"A", "C"}),
+            ("score>2.0", {"B", "C"}),
+            ("born>=2001-01-01", {"B", "C"}),
+        ]
+
+        for expression, expected_ids in cases:
+            with self.subTest(expression=expression):
+                result = graph.filter_nodes(expression)
+                self.assertEqual(set(result.nodes), expected_ids)
+
+    def test_filter_then_search_can_be_chained(self):
+        graph = Graph("chain-test")
+        graph.add_node(Node("A", name="Alice", age=30))
+        graph.add_node(Node("B", name="Bob", age=40))
+        graph.add_node(Node("C", name="Carol", age=20))
+
+        result = graph.filter_nodes("age>=30").search_nodes("ali")
+
+        self.assertEqual(set(result.nodes), {"A"})
+        self.assertEqual(graph.get_number_of_nodes(), 3)
+
+    def test_filter_nodes_rejects_invalid_input(self):
+        graph = Graph("invalid-filter-test")
+        graph.add_node(Node("A", age=30))
+
+        with self.assertRaises(ValueError):
+            graph.filter_nodes("age>>30")
+
+        with self.assertRaises(ValueError):
+            graph.filter_nodes("age>not-a-number")
+
+        with self.assertRaises(ValueError):
+            graph.filter_nodes("missing==value")
+
 
 if __name__ == "__main__":
     unittest.main()
