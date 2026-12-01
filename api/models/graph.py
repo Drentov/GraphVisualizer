@@ -2,10 +2,14 @@
     Graph model - complete graph model.
     Support for directed/undirected, cyclic/acyclic graphs.
 """
+import operator
+import re
+
 from copy import deepcopy
 from typing import Dict, List, Any, Optional, Set
 from .node import Node
 from .edge import Edge
+from api.type_manager import TypeManager
 
 class Graph:
 
@@ -203,6 +207,98 @@ class Graph:
                 subgraph.add_edge(new_edge)
 
         return subgraph
+
+    def search_nodes(self, query: str) -> "Graph":
+        if not isinstance(query, str) or not query.strip():
+            raise ValueError("Search query must actually have a query.")
+
+        query = query.strip().casefold()
+        matching_node_ids = set()
+
+        for node in self.nodes.values():
+            for name, value in node.get_all_attributes().items():
+                if query in name.casefold() or query in str(value).casefold():
+                    matching_node_ids.add(node.node_id)
+                    break
+
+        return self.get_subgraph_by_nodes(matching_node_ids)
+
+    def filter_nodes(self, expression: str) -> "Graph":
+        #name==Alice   Age>=30  born>=2000-01-01
+        if not isinstance(expression, str):
+            raise ValueError("Filter expression must be a string.")
+
+        match = re.fullmatch(
+            r"\s*(?P<attribute>.+?)\s*"
+            r"(?P<operator>==|!=|>=|<=|>|<)\s*"
+            r"(?P<value>.+?)\s*",
+            expression,
+        )
+        if match is None:
+            raise ValueError(
+                "Invalid; expected: <attribute> <operator> <value>."
+            )
+
+        attribute = match.group("attribute").strip()
+        symbol = match.group("operator")
+        raw_value = match.group("value").strip()
+
+        comparisons = {
+            "==": operator.eq,
+            "!=": operator.ne,
+            ">": operator.gt,
+            ">=": operator.ge,
+            "<": operator.lt,
+            "<=": operator.le,
+        }
+
+        matching_node_ids = set()
+        attribute_exists = False
+
+        for node in self.nodes.values():
+            attributes = node.get_all_attributes()
+            if attribute not in attributes:
+                continue
+
+            attribute_exists = True
+            actual_value = attributes[attribute]
+            value_type = type(actual_value)
+
+            try:
+                if value_type is bool:
+                    normalized = raw_value.casefold()
+                    if normalized not in {"true", "false"}:
+                        raise ValueError("Expected 'true' or 'false'.")
+                    filter_value = normalized == "true"
+                else:
+                    filter_value = TypeManager.validate_and_convert(
+                        raw_value, value_type
+                    )
+            except (TypeError, ValueError) as error:
+                raise ValueError(
+                    f"Invalid value for attribute '{attribute}': {raw_value!r}."
+                ) from error
+
+            if (
+                value_type is bool
+                and symbol in {">", ">=", "<", "<="}
+            ):
+                raise ValueError(
+                    f"'{symbol}' is not supported for boolean attributes."
+                )
+
+            try:
+                if comparisons[symbol](actual_value, filter_value):
+                    matching_node_ids.add(node.node_id)
+            except TypeError as error:
+                raise ValueError(
+                    f"Cannot compare values for '{attribute}'."
+                ) from error
+
+        if not attribute_exists:
+            raise ValueError(f"'{attribute}' was not found in the graph.")
+
+        return self.get_subgraph_by_nodes(matching_node_ids)
 
     def __repr__(self) -> str:
         return f"Graph({self.graph_id}, nodes={list(self.nodes)}, edges={list(self.edges)})"
