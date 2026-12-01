@@ -839,6 +839,30 @@ class TestGraph(unittest.TestCase):
                 result = graph.filter_nodes(expression)
                 self.assertEqual(set(result.nodes), expected_ids)
 
+    def test_filter_then_search_can_be_chained(self):
+        graph = Graph("chain-test")
+        graph.add_node(Node("A", name="Alice", age=30))
+        graph.add_node(Node("B", name="Bob", age=40))
+        graph.add_node(Node("C", name="Carol", age=20))
+
+        result = graph.filter_nodes("age>=30").search_nodes("ali")
+
+        self.assertEqual(set(result.nodes), {"A"})
+        self.assertEqual(graph.get_number_of_nodes(), 3)
+
+    def test_filter_nodes_rejects_invalid_input(self):
+        graph = Graph("invalid-filter-test")
+        graph.add_node(Node("A", age=30))
+
+        with self.assertRaises(ValueError):
+            graph.filter_nodes("age>>30")
+
+        with self.assertRaises(ValueError):
+            graph.filter_nodes("age>not-a-number")
+
+        with self.assertRaises(ValueError):
+            graph.filter_nodes("missing==value")
+
 
 if __name__ == "__main__":
     unittest.main()
