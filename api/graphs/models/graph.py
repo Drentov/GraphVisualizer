@@ -9,7 +9,7 @@ from copy import deepcopy
 from typing import Dict, List, Any, Optional, Set
 from .node import Node
 from .edge import Edge
-from api.type_manager import TypeManager
+from ..type_manager import TypeManager
 
 class Graph:
 

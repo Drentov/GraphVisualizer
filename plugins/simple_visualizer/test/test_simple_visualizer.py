@@ -1,8 +1,8 @@
 import unittest
 import html5lib
-from api.models.edge import Edge
-from api.models.graph import Graph
-from api.models.node import Node
+from graphs.models.edge import Edge
+from graphs.models.graph import Graph
+from graphs.models.node import Node
 from plugins.simple_visualizer.simple_visualizer import SimpleVisualizer
 
 

@@ -6,9 +6,9 @@ Tests interact through the BaseGraph interface.
 
 import unittest
 
-from api.models.graph import Graph
-from api.models.node import Node
-from api.models.edge import Edge
+from graphs.models.graph import Graph
+from graphs.models.node import Node
+from graphs.models.edge import Edge
 
 
 class TestGraph(unittest.TestCase):
