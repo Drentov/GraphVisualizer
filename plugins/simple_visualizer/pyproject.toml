@@ -8,7 +8,7 @@ version = "0.1"
 description = "Komponenta za jednostavan prikaz grafa."
 dependencies = ["graph-visualizer-api==0.1"]
 
-[project.entry-points."fakultet.prikaz"]
+[project.entry-points."graphs.visualizer"]
 prikaz_obican = "simple_visualizer:SimpleVisualizer"
 
 [tool.setuptools]

@@ -9,7 +9,7 @@ description = "Komponenta za što jednostavniji prikaz grafa u stdoutu."
 dependencies = ["graph-visualizer-api==0.1"]
 
 [project.entry-points."graphs.visualizer"]
-prikaz_obican = "graphs.visualizer:StdoutVisualizer"
+prikaz_obican = "graphs.stdout_visualizer:StdoutVisualizer"
 
 [tool.setuptools]
 provides = ["graphs.stdout_visualizer"]

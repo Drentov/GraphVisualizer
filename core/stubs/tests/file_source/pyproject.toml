@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "graph-source-file"
+version = "0.1"
+description = "Komponenta koja čita graf iz fajla."
+dependencies = ["graph-visualizer-api==0.1"]
+
+[project.entry-points."graphs.data_source"]
+prikaz_obican = "graphs.file_datasource:FileSource"
+
+[tool.setuptools]
+provides = ["graphs.file_source"]

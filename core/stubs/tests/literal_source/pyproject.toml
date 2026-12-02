@@ -9,7 +9,7 @@ description = "Komponenta koja generiše unapred određeni graf."
 dependencies = ["graph-visualizer-api==0.1"]
 
 [project.entry-points."graphs.data_source"]
-prikaz_obican = "graphs.datasource:LiteralSource"
+prikaz_obican = "graphs.literal_datasource:LiteralSource"
 
 [tool.setuptools]
 provides = ["graphs.literal_source"]

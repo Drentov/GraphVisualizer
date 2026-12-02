@@ -16,3 +16,7 @@ graphs_main = "graphs.console_main:main"
 
 [tool.setuptools]
 provides = ["graphs.services"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["graphs*"]

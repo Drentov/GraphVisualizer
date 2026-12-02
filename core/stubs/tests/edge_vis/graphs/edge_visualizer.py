@@ -5,7 +5,7 @@ from graphs.models.node import Node
 from graphs.models.edge import Edge
 from graphs.plugin_interfaces.visualizer_interface import VisualizerInterface
 
-class StdoutVisualizer(VisualizerInterface):
+class EdgeVisualizer(VisualizerInterface):
     def draw_node(self, node: Node) -> str:
         dict: Dict = node.to_dict()
         out = f"id: {dict['id']}"
@@ -20,18 +20,21 @@ class StdoutVisualizer(VisualizerInterface):
         edges: List[Edge] = graph.get_all_edges()
 
         out = ""
-        for node in nodes:
+
+        for edge in edges:
+            node = edge.get_source_node()
             out += self.draw_node(node) + "\n"
-            for edge in edges:
-                if not edge.is_directed():
-                    other_node = edge.get_other_node(node)
-                    if other_node != None:
-                        out += f"\t{other_node.node_id}\n"
-                else:
-                    if edge.get_source_node() == node:
-                        out += f"\t{edge.get_destination_node().node_id}\n"
+            out += "\t|"
+            attrs: Dict = edge.get_all_attributes()
+            out += ", id: " + edge.edge_id
+            for key in attrs:
+                out += f", {key}: {attrs[key]}"
+            out += "\n"
+            out += "\tV\n"
+            node = edge.get_destination_node()
+            out += self.draw_node(node) + "\n\n"
 
         return out
 
     def get_unique_name(self) -> str:
-        return "Stdout Visualizer"
+        return "Edge Visualizer"

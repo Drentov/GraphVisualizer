@@ -5,7 +5,6 @@ from graphs.models.graph import Graph
 from graphs.models.node import Node
 from graphs.plugin_interfaces.data_source_interface import DataSourceInterface
 
-
 class LiteralSource(DataSourceInterface):
 	"""Return a small, deterministic graph for exercising the visualizer."""
 
