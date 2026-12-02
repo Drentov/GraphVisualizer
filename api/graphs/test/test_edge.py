@@ -6,8 +6,8 @@ Tests interact through the BaseEdge interface.
 
 import unittest
 
-from graphs.models.edge import Edge
-from graphs.models.node import Node
+from api.graphs.models.edge import Edge
+from api.graphs.models.node import Node
 
 
 class TestEdge(unittest.TestCase):
