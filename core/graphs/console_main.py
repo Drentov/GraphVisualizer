@@ -1,9 +1,9 @@
 from typing import List, Union
 from importlib.metadata import entry_points
 
-from graphs.models.graph import Graph
-from graphs.plugin_interfaces.data_source_interface import DataSourceInterface
-from graphs.plugin_interfaces.visualizer_interface import VisualizerInterface
+from api.graphs.models.graph import Graph
+from api.graphs.plugin_interfaces.data_source_interface import DataSourceInterface
+from api.graphs.plugin_interfaces.visualizer_interface import VisualizerInterface
 
 def load_plugins(oznaka):
     plugins = []

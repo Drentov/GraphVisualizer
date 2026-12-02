@@ -3,7 +3,7 @@ Unit tests for TypeManager.
 """
 import unittest
 from datetime import date
-from graphs.type_manager import TypeManager
+from api.graphs.type_manager import TypeManager
 
 class TestTypeManager(unittest.TestCase):
 

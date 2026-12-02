@@ -1,9 +1,9 @@
 import math
 from typing import Dict, Tuple, List
-from graphs.models.edge import Edge
-from graphs.models.graph import Graph
-from graphs.models.node import Node
-from graphs.plugin_interfaces.visualizer_interface import VisualizerInterface
+from api.graphs.models.edge import Edge
+from api.graphs.models.graph import Graph
+from api.graphs.models.node import Node
+from api.graphs.plugin_interfaces.visualizer_interface import VisualizerInterface
 
 
 class SimpleVisualizer(VisualizerInterface):

@@ -7,7 +7,7 @@ Tests interact through the BaseNode interface.
 import unittest
 from datetime import date
 
-from graphs.models.node import Node
+from api.graphs.models.node import Node
 
 class TestNode(unittest.TestCase):
 
