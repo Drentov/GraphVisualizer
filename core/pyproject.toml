@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "graph-visualizer-core"
+version = "0.1"
+description = "Glavna komponenta za graphvisualizer."
+dependencies = ["graph-visualizer-api==0.1"]
+
+[project.optional-dependencies]
+test = []
+
+[project.scripts]
+graphs_main = "graphs.console_main:main"
+
+[tool.setuptools]
+provides = ["graphs.services"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["graphs*"]

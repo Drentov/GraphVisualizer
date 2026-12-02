@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "graph-source-literal"
+version = "0.1"
+description = "Komponenta koja generiše unapred određeni graf."
+dependencies = ["graph-visualizer-api==0.1"]
+
+[project.entry-points."graphs.data_source"]
+prikaz_obican = "graphs.literal_datasource:LiteralSource"
+
+[tool.setuptools]
+provides = ["graphs.literal_source"]

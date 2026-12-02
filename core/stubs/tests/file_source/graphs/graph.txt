@@ -1,0 +1,11 @@
+node id=A, name=Ada, age=36, active=True, score=9.5, joined=2020-01-15
+node id=B, name=Grace, age=40, active=True, score=8.75
+edge id=A-B, source=A, destination=B, weight=2, relation=colleague
+node id=C, name=Linus, age=28, active=False, score=7.0
+edge id=B-C, source=B, destination=C, directed=True, weight=3
+edge id=C-A, source=C, destination=A, directed=True, relation=cycle
+edge id=A-B-directed, source=A, destination=B, directed=True
+node id=D, name=Margaret, age=32, active=True, score=9.0
+edge id=C-D, source=C, destination=D, weight=1
+edge id=D-loop, source=D, destination=D, directed=True, relation=loop
+node id=E, name=Isolated, active=False
